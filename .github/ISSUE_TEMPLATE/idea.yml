@@ -1,0 +1,31 @@
+name: "💡 Pomysł / Idea"
+description: "Zaproponuj nową funkcję albo ulepszenie TrimReel. / Suggest a new feature or an improvement to TrimReel."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dzięki za pomysł! TrimReel zawsze zostanie w 100% lokalny – bez serwera, kont i wysyłania plików.
+        Thanks for the idea! TrimReel will always stay 100% local – no server, no accounts, no uploads.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Jaki problem to rozwiąże? / What problem would it solve?"
+      placeholder: "np. / e.g. Chcę wrzucić klip na Discorda jako GIF-a albo przyciąć obraz do kwadratu."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Jak to ma działać? / How should it work?"
+      placeholder: "np. / e.g. Opcja „Kadruj 1:1” w zakładce Zaawansowane."
+    validations:
+      required: true
+  - type: dropdown
+    id: importance
+    attributes:
+      label: "Jak bardzo tego potrzebujesz? / How much do you need it?"
+      options:
+        - "Przydałoby się / Nice to have"
+        - "Używałbym regularnie / I'd use it regularly"
+        - "Bez tego nie mogę korzystać z TrimReel / I can't use TrimReel without it"

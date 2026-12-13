@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>TrimReel</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd76a"/>
+      <stop offset="1" stop-color="#f29100"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#g)"/>
+  <rect x="52" y="150" width="408" height="212" rx="28" fill="#2a1700"/>
+  <g fill="#ffc53d">
+    <rect x="78" y="166" width="28" height="20" rx="6"/><rect x="132" y="166" width="28" height="20" rx="6"/><rect x="186" y="166" width="28" height="20" rx="6"/><rect x="242" y="166" width="28" height="20" rx="6"/><rect x="298" y="166" width="28" height="20" rx="6"/><rect x="352" y="166" width="28" height="20" rx="6"/><rect x="406" y="166" width="28" height="20" rx="6"/>
+    <rect x="78" y="326" width="28" height="20" rx="6"/><rect x="132" y="326" width="28" height="20" rx="6"/><rect x="186" y="326" width="28" height="20" rx="6"/><rect x="242" y="326" width="28" height="20" rx="6"/><rect x="298" y="326" width="28" height="20" rx="6"/><rect x="352" y="326" width="28" height="20" rx="6"/><rect x="406" y="326" width="28" height="20" rx="6"/>
+  </g>
+  <rect x="170" y="200" width="172" height="112" rx="12" fill="#ffffff" fill-opacity=".16"/>
+  <path d="M230 220v72l62-36z" fill="#ffb41f"/>
+  <g fill="#ffffff">
+    <rect x="150" y="104" width="22" height="304" rx="11"/>
+    <rect x="340" y="104" width="22" height="304" rx="11"/>
+  </g>
+</svg>

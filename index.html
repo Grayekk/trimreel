@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>TrimReel – przytnij i zmieść wideo w limicie Discorda, w przeglądarce</title>
+<meta name="description" content="Przycinanie i kompresja wideo w przeglądarce: zmieść klip w limicie Discorda (10, 50 lub 500 MB), WhatsAppa albo maila. MP4, MOV, WebM i MKV. Pliki nie opuszczają urządzenia. Za darmo, bez konta, działa offline.">
+<meta name="theme-color" content="#ffb41f">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://grayekk.github.io/trimreel/">
+<link rel="alternate" hreflang="pl" href="https://grayekk.github.io/trimreel/?lang=pl">
+<link rel="alternate" hreflang="en" href="https://grayekk.github.io/trimreel/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://grayekk.github.io/trimreel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrimReel">
+<meta property="og:url" content="https://grayekk.github.io/trimreel/">
+<meta property="og:title" content="TrimReel – zmieść wideo w limicie Discorda. Lokalnie.">
+<meta property="og:description" content="Przytnij klip i zmieść go w 10 MB (albo 50 / 500 MB z Nitro). Wszystko w przeglądarce, bez wysyłania plików.">
+<meta property="og:image" content="https://grayekk.github.io/trimreel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TrimReel","url":"https://grayekk.github.io/trimreel/","description":"Darmowe przycinanie i kompresja wideo w 100% w przeglądarce: zmieszczenie klipu w limicie Discorda (10 / 50 / 500 MB), WhatsAppa (16 MB) lub maila (25 MB), szybkie cięcie bez ponownego kodowania, eksport MP4 (H.264 + AAC).","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","inLanguage":["pl","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"author":{"@type":"Person","name":"Grayekk","url":"https://grayekk.github.io/"},"license":"https://opensource.org/licenses/MIT"}</script>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#app" data-i18n="skip">Przejdź do edytora</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10 14 3 11l1.5-1.5 7 1 4-4.5a2 2 0 0 1 3 3L14 13l1 7-1.5 1.5-3-7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M6 4v16M6 12h12M14 8l4 4-4 4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M18 4v16M18 12H6M10 8l-4 4 4 4"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h0"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="TrimReel – strona główna" data-i18n-al="homeLabel"><img src="logo.svg" alt="" width="36" height="36"><span class="wm" aria-hidden="true">TrimReel</span><svg class="wm-reel" viewBox="0 0 40 20" aria-hidden="true"><rect x="1.5" y="2" width="37" height="16" rx="3"/><path d="M6 2v2.5M12 2v2.5M18 2v2.5M24 2v2.5M30 2v2.5M36 2v.01M6 15.5V18M12 15.5V18M18 15.5V18M24 15.5V18M30 15.5V18"/><path d="M17 7.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg></a>
+  <nav class="lang" aria-label="Język" data-i18n-al="langL"><a href="?lang=pl" lang="pl" data-l="pl">PL</a><a href="?lang=en" lang="en" data-l="en">EN</a></nav>
+</header>
+
+<section class="wrap hero" id="hero">
+  <p class="kicker"><i aria-hidden="true"></i><span data-i18n="kicker">Za darmo · bez konta · bez wysyłania plików · działa offline</span></p>
+  <h1 data-i18n="h1">Przytnij klip i zmieść go w limicie Discorda – <em>w całości na Twoim urządzeniu</em></h1>
+  <p class="lead" data-i18n="lead">Wybierz fragment, kliknij „Zmieść w 10 MB” i gotowe. TrimReel sam dobierze bitrate, rozdzielczość i liczbę klatek, sprawdzi wagę gotowego pliku i w razie potrzeby poprawi wynik. MP4, MOV, WebM i MKV.</p>
+</section>
+
+<main class="wrap work" id="app" tabindex="-1">
+  <div class="col">
+    <section class="card" id="start">
+      <h2 class="sr-only" data-i18n="hStart">Otwórz plik</h2>
+      <div class="drop" id="drop">
+        <svg class="drop-ico" aria-hidden="true"><use href="#i-film"/></svg>
+        <p class="drop-t" data-i18n="dropT">Upuść plik wideo</p>
+        <p class="drop-s" data-i18n="dropS">MP4, MOV, WebM i MKV – z telefonu, OBS, aparatu albo nagrywarki gier.</p>
+        <button type="button" class="btn primary big" id="pick"><svg><use href="#i-plus"/></svg><span data-i18n="pick">Wybierz plik</span></button>
+        <p class="drop-priv" id="priv"><span aria-hidden="true">🔒</span> <span data-i18n="dropPriv">Twoje pliki nie opuszczają urządzenia</span></p>
+      </div>
+      <div class="file-bar" id="file-bar" hidden>
+        <svg class="fb-ico" aria-hidden="true"><use href="#i-film"/></svg>
+        <div class="fb-txt"><b id="f-name"></b><span id="f-meta"></span></div>
+        <button type="button" class="btn small" id="pick2"><svg><use href="#i-upload"/></svg><span data-i18n="pickOther">Inny plik</span></button>
+        <p class="drop-priv small"><span aria-hidden="true">🔒</span> <span data-i18n="dropPriv">Twoje pliki nie opuszczają urządzenia</span></p>
+        <div class="notices fb-notes" id="file-notes"></div>
+      </div>
+      <input type="file" id="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.mp4,.m4v,.mov,.webm,.mkv" hidden>
+    </section>
+
+    <section class="card" id="loading" hidden aria-live="polite">
+      <div class="load-row"><span class="spin big" aria-hidden="true"></span><div><b id="load-t" data-i18n="loadRead">Odczytywanie pliku…</b><p class="hint" id="load-s"></p></div></div>
+    </section>
+
+    <section class="card" id="editor" aria-labelledby="h-ed" hidden>
+      <h2 class="sr-only" id="h-ed" data-i18n="edH">Edytor</h2>
+      <div class="stage" id="stage">
+        <video id="video" playsinline preload="auto" disablepictureinpicture></video>
+        <canvas id="frame" hidden></canvas>
+        <div class="stage-msg" id="stage-msg" hidden><svg aria-hidden="true"><use href="#i-info"/></svg><span id="stage-msg-t"></span></div>
+        <div class="stage-badge" id="stage-badge" hidden></div>
+      </div>
+
+      <div class="transport">
+        <button type="button" class="btn primary play" id="play" aria-label="Odtwórz" data-i18n-al="play" title="Odtwórz / pauza (spacja)" data-i18n-title="playT"><svg class="ico-play"><use href="#i-play"/></svg><svg class="ico-pause"><use href="#i-pause"/></svg></button>
+        <button type="button" class="icon-btn bordered" id="f-prev" aria-label="Poprzednia klatka" data-i18n-al="fPrev" title="Poprzednia klatka (←, z Shift: −1 s)" data-i18n-title="fPrevT"><svg><use href="#i-prev"/></svg></button>
+        <button type="button" class="icon-btn bordered" id="f-next" aria-label="Następna klatka" data-i18n-al="fNext" title="Następna klatka (→, z Shift: +1 s)" data-i18n-title="fNextT"><svg><use href="#i-next"/></svg></button>
+        <button type="button" class="btn small" id="set-a" title="Ustaw początek w miejscu kursora (I)" data-i18n-title="setAT"><svg><use href="#i-in"/></svg><span data-i18n="setA">Początek</span><kbd>I</kbd></button>
+        <button type="button" class="btn small" id="set-b" title="Ustaw koniec w miejscu kursora (O)" data-i18n-title="setBT"><svg><use href="#i-out"/></svg><span data-i18n="setB">Koniec</span><kbd>O</kbd></button>
+        <output class="clock" id="clock" aria-live="off">0:00.000</output>
+      </div>
+
+      <div class="tl" id="tl">
+        <canvas class="tl-thumbs" id="tl-thumbs" aria-hidden="true"></canvas>
+        <div class="tl-shade tl-shade-a" id="tl-shade-a"></div>
+        <div class="tl-shade tl-shade-b" id="tl-shade-b"></div>
+        <div class="tl-sel" id="tl-sel"></div>
+        <div class="tl-head" id="tl-head"></div>
+        <div class="tl-handle tl-a" id="tl-a" role="slider" tabindex="0" aria-label="Początek zaznaczenia" data-i18n-al="hA"><i></i></div>
+        <div class="tl-handle tl-b" id="tl-b" role="slider" tabindex="0" aria-label="Koniec zaznaczenia" data-i18n-al="hB"><i></i></div>
+      </div>
+      <div class="tl-ruler" id="tl-ruler" aria-hidden="true"></div>
+
+      <div class="sel-grid">
+        <div class="field">
+          <label for="t-a" data-i18n="selA">Początek</label>
+          <input type="text" id="t-a" inputmode="decimal" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="t-b" data-i18n="selB">Koniec</label>
+          <input type="text" id="t-b" inputmode="decimal" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="t-len" data-i18n="selLen">Długość</label>
+          <div class="tin"><input type="text" id="t-len" inputmode="decimal" autocomplete="off" spellcheck="false"><button type="button" class="icon-btn bordered" id="sel-all" aria-label="Cały film (A)" data-i18n-al="selAll" title="Cały film (A)" data-i18n-title="selAll"><svg><use href="#i-all"/></svg></button></div>
+        </div>
+      </div>
+      <p class="hint keys" id="keys" data-i18n="keys">Czas: m:ss.ms (np. 1:05.250) albo sekundy. Skróty: <kbd>Spacja</kbd> odtwórz/pauza · <kbd>I</kbd>/<kbd>O</kbd> początek/koniec w miejscu kursora · <kbd>←</kbd><kbd>→</kbd> ±1 klatka · <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> ±1 s · <kbd>A</kbd> cały film.</p>
+    </section>
+  </div>
+
+  <aside class="card panel" id="panel" hidden>
+    <div class="tabs" role="tablist" aria-label="Tryb" data-i18n-al="modeL">
+      <button type="button" role="tab" id="tab-fit" aria-controls="pane-fit" aria-selected="true"><svg><use href="#i-target"/></svg><span data-i18n="tabFit">Zmieść w limicie</span></button>
+      <button type="button" role="tab" id="tab-quick" aria-controls="pane-quick" aria-selected="false" tabindex="-1"><svg><use href="#i-bolt"/></svg><span data-i18n="tabQuick">Tylko przytnij</span></button>
+      <button type="button" role="tab" id="tab-adv" aria-controls="pane-adv" aria-selected="false" tabindex="-1"><svg><use href="#i-sliders"/></svg><span data-i18n="tabAdv">Zaawansowane</span></button>
+    </div>
+
+    <!-- Zmieść w limicie -->
+    <div id="pane-fit" role="tabpanel" aria-labelledby="tab-fit">
+      <fieldset class="seg limits" id="limits">
+        <legend data-i18n="limitL">Limit wagi pliku</legend>
+        <label><input type="radio" name="limit" value="discord" checked><span><b>Discord</b><small data-mb="discord"></small></span></label>
+        <label><input type="radio" name="limit" value="nitroBasic"><span><b>Nitro Basic</b><small data-mb="nitroBasic"></small></span></label>
+        <label><input type="radio" name="limit" value="nitro"><span><b>Nitro</b><small data-mb="nitro"></small></span></label>
+        <label><input type="radio" name="limit" value="whatsapp"><span><b>WhatsApp</b><small data-mb="whatsapp"></small></span></label>
+        <label><input type="radio" name="limit" value="mail"><span><b data-i18n="mail">E-mail</b><small data-mb="mail"></small></span></label>
+        <label><input type="radio" name="limit" value="custom"><span><b data-i18n="custom">Własny</b><small>MB</small></span></label>
+      </fieldset>
+      <div class="field custom-mb" id="custom-row" hidden>
+        <label for="custom-mb" data-i18n="customL">Własny limit (MB)</label>
+        <input type="number" id="custom-mb" min="1" max="4000" step="0.5" value="20" inputmode="decimal">
+      </div>
+      <div class="plan" id="plan" aria-live="polite"></div>
+      <div class="notices" id="fit-notes" aria-live="polite"></div>
+    </div>
+
+    <!-- Tylko przytnij -->
+    <div id="pane-quick" role="tabpanel" aria-labelledby="tab-quick" hidden>
+      <p class="note info"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span data-i18n="quickInfo">Kopiuje obraz i dźwięk bez ponownego kodowania: trwa sekundy i nie traci jakości. <b>Początek przesuwa się do najbliższej wcześniejszej klatki kluczowej</b>, a waga zależy od oryginału (nie da się jej zmniejszyć).</span></p>
+      <div class="notices" id="quick-notes" aria-live="polite"></div>
+    </div>
+
+    <!-- Zaawansowane -->
+    <div id="pane-adv" role="tabpanel" aria-labelledby="tab-adv" hidden>
+      <div class="grid2">
+        <div class="field">
+          <label for="a-res" data-i18n="resL">Rozdzielczość</label>
+          <select id="a-res"></select>
+        </div>
+        <div class="field">
+          <label for="a-fps" data-i18n="fpsL">Klatki na sekundę</label>
+          <select id="a-fps"></select>
+        </div>
+      </div>
+      <fieldset class="seg" id="a-q">
+        <legend data-i18n="qL">Jakość</legend>
+        <label><input type="radio" name="aq" value="high"><span data-i18n="qHigh">Wysoka</span></label>
+        <label><input type="radio" name="aq" value="medium" checked><span data-i18n="qMed">Średnia</span></label>
+        <label><input type="radio" name="aq" value="low"><span data-i18n="qLow">Niska</span></label>
+        <label><input type="radio" name="aq" value="custom"><span data-i18n="qCustom">Bitrate</span></label>
+      </fieldset>
+      <div class="field" id="a-kbps-row" hidden>
+        <label for="a-kbps" data-i18n="kbpsL">Bitrate obrazu (kb/s)</label>
+        <input type="number" id="a-kbps" min="100" max="40000" step="100" value="2500" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="a-abr" data-i18n="abrL">Dźwięk (AAC)</label>
+        <select id="a-abr"><option value="96000">96 kb/s</option><option value="128000" selected>128 kb/s</option><option value="160000">160 kb/s</option><option value="192000">192 kb/s</option></select>
+      </div>
+      <p class="hint" id="adv-est"></p>
+    </div>
+
+    <!-- Dźwięk – wspólny -->
+    <h3 class="sep" data-i18n="audioH">Dźwięk</h3>
+    <div id="audio-box">
+      <label class="check"><input type="checkbox" id="mute"><span data-i18n="mute">Wycisz (bez ścieżki dźwiękowej)</span></label>
+      <div class="field vol">
+        <label for="vol"><span data-i18n="volL">Głośność</span><output id="vol-o" for="vol">100%</output></label>
+        <div class="gain-row">
+          <input type="range" id="vol" min="0" max="200" step="5" value="100">
+          <button type="button" class="btn small ghost" id="vol-0" data-i18n="volReset">Przywróć</button>
+        </div>
+        <p class="hint" id="vol-hint"></p>
+      </div>
+    </div>
+    <p class="hint" id="no-audio" hidden data-i18n="noAudio">Ten film nie ma ścieżki dźwiękowej.</p>
+
+    <div class="batch">
+      <div class="prog" id="prog" hidden>
+        <div class="prog-row"><progress id="prog-bar" max="100" value="0"></progress><b id="prog-p">0%</b></div>
+        <div class="prog-sub"><span id="prog-t" aria-live="polite"></span><span id="prog-eta"></span></div>
+      </div>
+      <div class="result" id="result" hidden aria-live="polite"></div>
+      <p class="hint save-sum" id="sum" aria-live="polite"></p>
+      <div class="row2">
+        <button type="button" class="btn primary wide big" id="export"><svg><use href="#i-download"/></svg><span id="export-t" data-i18n="exportFit">Zmieść i pobierz</span></button>
+        <button type="button" class="btn wide" id="cancel" hidden data-i18n="cancel">Anuluj</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<section class="wrap info" aria-labelledby="h-why">
+  <h2 id="h-why" data-i18n="whyH">Dlaczego TrimReel</h2>
+  <div class="cols">
+    <div class="card"><h3><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="why1H">Pliki zostają na urządzeniu</span></h3><p data-i18n="why1P">Filmy nie są nigdzie wysyłane – odczytuje, koduje i zapisuje je Twoja przeglądarka. Nie ma serwera, analityki, ciasteczek ani reklam. Z wyniku znikają też metadane, np. lokalizacja z telefonu.</p></div>
+    <div class="card"><h3><svg aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="why2H">Zawsze w limicie</span></h3><p data-i18n="why2P">TrimReel liczy bitrate z długości fragmentu, w razie potrzeby obniża rozdzielczość albo liczbę klatek, a po eksporcie sprawdza rzeczywistą wagę. Jeśli plik wyjdzie choć trochę za duży, sam koduje go jeszcze raz.</p></div>
+    <div class="card"><h3><svg aria-hidden="true"><use href="#i-bolt"/></svg><span data-i18n="why3H">Szybko, sprzętowo</span></h3><p data-i18n="why3P">Kodowanie przez WebCodecs korzysta z karty graficznej – minuta Full HD zajmuje zwykle kilka sekund. Po pierwszym otwarciu TrimReel działa też bez internetu.</p></div>
+  </div>
+</section>
+
+<section class="wrap info" aria-labelledby="faq">
+  <h2 id="faq" data-i18n="faqH">Najczęstsze pytania</h2>
+  <div class="faq">
+    <details><summary data-i18n="faq1q">Jak zmieścić film w 10 MB na Discordzie?</summary><p data-i18n="faq1a">Otwórz plik, przeciągnij uchwyty na osi czasu (albo wpisz początek i koniec), zostaw kartę „Zmieść w limicie” z presetem Discord 10 MB i kliknij „Zmieść i pobierz”. Plik dostanie nazwę oryginału z dopiskiem _discord i zawsze zmieści się w limicie.</p></details>
+    <details><summary data-i18n="faq2q">Dlaczego TrimReel obniżył rozdzielczość albo liczbę klatek?</summary><p data-i18n="faq2a">Przy małym limicie i długim klipie na każdą klatkę przypada mało danych. Zamiast rozmytego 1080p lepiej wygląda ostre 720p albo 30 klatek na sekundę zamiast 60. TrimReel pokazuje, co wybrał i dlaczego. Własne ustawienia wybierzesz w karcie „Zaawansowane”.</p></details>
+    <details><summary data-i18n="faq3q">Czym różni się „Tylko przytnij”?</summary><p data-i18n="faq3a">To cięcie bez ponownego kodowania: trwa sekundy i nie pogarsza jakości, ale nie zmniejsza wagi, a początek przesuwa się do najbliższej wcześniejszej klatki kluczowej (zwykle o ułamek sekundy do kilku sekund).</p></details>
+    <details><summary data-i18n="faq4q">Czy film z iPhone’a (HEVC) albo nagranie z OBS zadziała?</summary><p data-i18n="faq4a">Tak – MOV z iPhone’a, WebM i MKV z OBS i zwykłe MP4. Pionowe filmy zostają pionowe. Wynik to MP4 (H.264 + AAC), który odtwarza się w podglądzie Discorda, na iPhonie, Androidzie i w przeglądarkach.</p></details>
+    <details><summary data-i18n="faq5q">Czy moje filmy są gdzieś wysyłane?</summary><p data-i18n="faq5a">Nie. Wszystko dzieje się w Twojej przeglądarce (WebCodecs i Web Worker), a polityka bezpieczeństwa strony (CSP) blokuje połączenia z innymi adresami. Jeśli przeglądarka nie umie sama odczytać albo zakodować pliku, TrimReel jednorazowo wczyta z tej samej strony FFmpeg (ok. 32 MB).</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><span class="wm small">TrimReel</span> · <span data-i18n="footFree">darmowy i otwarty (MIT)</span> · <a href="https://github.com/Grayekk/trimreel" data-i18n="footSrc">kod źródłowy</a></span>
+    <span><span data-i18n="footBy">Zrobione przez</span> <a href="https://grayekk.github.io/">Grayekk</a> · <a href="https://grayekk.github.io/pixtrim/">PixTrim</a> · <a href="https://grayekk.github.io/wavecut/">WaveCut</a> · <a href="https://grayekk.github.io/loopkit/">LoopKit</a> · <a href="https://grayekk.github.io/pagedesk/">PageDesk</a></span>
+  </div>
+</footer>
+
+<div class="drop-overlay" id="drop-overlay" aria-hidden="true" hidden><div><svg><use href="#i-upload"/></svg><p data-i18n="dropOver">Upuść, żeby otworzyć film</p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">TrimReel wymaga włączonego JavaScriptu. / TrimReel needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "trimreel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TrimReel – przycinanie i kompresja wideo w 100% w przeglądarce (np. do limitu Discorda). Narzędzia deweloperskie i testy (nic z node_modules nie trafia na stronę – biblioteki strony są w vendor/).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "check": "node tools/check.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "assets": "node tools/render-assets.mjs",
+    "fixtures": "node tools/make-fixtures.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "shots": "node tools/screenshot.mjs",
+    "serve": "node tools/serve.mjs 8080"
+  },
+  "devDependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@mediabunny/aac-encoder": "1.66.7",
+    "ffmpeg-static": "5.3.0",
+    "mediabunny": "1.66.7",
+    "playwright-core": "1.66.0"
+  }
+}

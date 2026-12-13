@@ -1,0 +1,56 @@
+name: "🐞 Błąd / Bug"
+description: "Coś w TrimReel nie działa tak, jak powinno. / Something in TrimReel doesn't work as it should."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękujemy za zgłoszenie! **Nie załączaj prywatnych filmów** – mogą zawierać twarze, głosy i lokalizację. Jeśli problem dotyczy konkretnego pliku, opisz go (format, kodek, rozdzielczość, FPS, długość, waga, skąd pochodzi).
+        Thanks for reporting! **Don't attach private videos** – they may contain faces, voices and location. If the problem is about a specific file, describe it (format, codec, resolution, FPS, length, size, where it came from).
+  - type: textarea
+    id: what
+    attributes:
+      label: "Co się stało? / What happened?"
+      description: "Co zrobiłeś, czego oczekiwałeś, a co się stało? / What did you do, what did you expect and what happened?"
+      placeholder: "np. / e.g. Otworzyłem MOV z iPhone’a, wybrałem Discord 10 MB, pasek postępu stoi na 0%."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Której funkcji dotyczy? / Which feature?"
+      multiple: true
+      options:
+        - "Wgrywanie, formaty / Upload, formats"
+        - "Podgląd, oś czasu, miniatury / Preview, timeline, thumbnails"
+        - "Skróty, pola czasu / Shortcuts, time fields"
+        - "Zmieść w limicie (Discord, WhatsApp, e-mail) / Fit the limit"
+        - "Tylko przytnij (bez kodowania) / Trim only (no re-encoding)"
+        - "Zaawansowane / Advanced"
+        - "Dźwięk, głośność / Sound, volume"
+        - "Eksport, odtwarzanie wyniku (Discord, iPhone, Android) / Export, playing the result"
+        - "Zapasowy FFmpeg / FFmpeg fallback"
+        - "Telefon, dotyk / Phone, touch"
+        - "Offline / PWA"
+        - "Wygląd, tłumaczenie / Look, translation"
+        - "Inne / Other"
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: "Plik (bez załączania) / File (without attaching it)"
+      placeholder: "np. / e.g. MOV, HEVC, 1080x1920, 60 fps, 45 s, 120 MB, iPhone 15"
+  - type: input
+    id: browser
+    attributes:
+      label: "Przeglądarka i system / Browser and OS"
+      placeholder: "np. / e.g. Chrome 131, Windows 11 · Safari, iOS 18"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: "Błędy z konsoli (opcjonalnie) / Console errors (optional)"
+      description: "F12 → Console. Wklej czerwone komunikaty. / F12 → Console. Paste red messages."
+      render: text
